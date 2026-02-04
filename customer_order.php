@@ -46,8 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (isset($_POST['save_order'])) {
         // Save order to database
         $order_number = 'S' . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT);
-        $customer_ref = $_POST['customer_ref'];
-        $order_date = $_POST['order_date'];
+        $customer_ref = isset($_POST['customer_ref']) ? $_POST['customer_ref'] : 'REF-' . time();
+        $order_date = isset($_POST['order_date']) ? $_POST['order_date'] : date('Y-m-d');
         
         // Calculate total from session items
         $total = 0;
